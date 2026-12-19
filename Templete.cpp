@@ -79,6 +79,14 @@ private:
         return false;
     }
 
+
+    int charToIndex(char ch) {
+        if (isupper(ch)) {
+            ch += 32 ;
+        }
+        return ch - 'a' ;
+    }
+
 public:
     // Constructor
     // Input: none
@@ -94,31 +102,56 @@ public:
         // TODO: Implement this function
     }
 
-    // Insert a word into the Trie
-    // Input: word to insert
-    // Output: none
-    // Purpose: Add a word to the Trie by creating nodes for each character
     void insert(string word) {
         // TODO: Implement this function
+        if (word.empty()) return ;
+        TrieNode* current = root;
+        int index = 0 ;
+
+        for (char ch : word ) {
+            index= charToIndex(ch);
+            if (current->children[index] == nullptr) {
+                current->children[index] = new TrieNode();
+            }
+            current = current->children[index];
+        }
+        if (!current->isEndOfWord) {
+            current->isEndOfWord = true;
+            wordCount++;
+        }
     }
 
-    // Search for a word in the Trie
-    // Input: word to search for
-    // Output: boolean indicating if the word exists
-    // Purpose: Check if the complete word exists in the Trie
     bool search(string word) {
         // TODO: Implement this function
-        return false; // placeholder
+        if (word.empty()) return false ;
+        TrieNode* current = root ;
+        int index = 0;
+        for ( char ch : word ) {
+            index= charToIndex(ch);
+            if (current->children[index] == nullptr) {
+                return false ;
+            }
+            current = current->children[index];
+        }
+        return current->isEndOfWord ;
     }
 
-    // Check if any word starts with the given prefix
-    // Input: prefix to check
-    // Output: boolean indicating if any word has this prefix
-    // Purpose: Verify if the prefix exists in the Trie
-    //          (doesn't need to be a complete word)
+
+
+
     bool startsWith(string prefix) {
         // TODO: Implement this function
-        return false; // placeholder
+        if (prefix.empty()) return true ;
+        TrieNode* current = root ;
+        int index = 0;
+        for ( char ch : prefix ) {
+            index= charToIndex(ch);
+            if (current->children[index] == nullptr) {
+                return false ;
+            }
+            current = current->children[index];
+        }
+        return true ;
     }
 
     // Get all words that start with the given prefix
