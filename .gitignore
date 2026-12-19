@@ -1,0 +1,8 @@
+*.iml
+.idea/
+.vscode/
+*.exe
+*.o
+out/
+cmake-build-*/
+
