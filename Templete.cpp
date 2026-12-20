@@ -79,15 +79,9 @@ private:
         delete node;
     }
 
-    // ============================================================
-    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
-    // Counting & Path: countWordsFromNode
-    // ============================================================
-
-    // Helper function to count words from a specific node
-    // Input: current node
-    // Output: number of complete words below this node
-    // Purpose: Count all words starting from this node
+ 
+    // START OF NOURELHOUDA'S PART
+   
     int countWordsFromNode(TrieNode* node) {
 
         // If the node does not exist, there are no words
@@ -110,8 +104,7 @@ private:
         return count;
     }
 
-    // ============================================================
-    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // END OF NOURELHOUDa'S PART
     // ============================================================
 
     // Helper function to remove a word recursively
@@ -255,34 +248,19 @@ public:
         // TODO: Implement this function
     }
 
-    // ============================================================
-    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // START OF NOURELHOUDA'S PART
     // Counting & Path: countWords
-    // ============================================================
-
-    // Count the total number of words in the Trie
-    // Input: none
-    // Output: number of words
-    // Purpose: Return how many unique complete words exist in the Trie
+  
     int countWords() {
 
         // wordCount is updated whenever a new word is inserted
         return wordCount;
     }
-
-    // ============================================================
-    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
-    // ============================================================
-
-
-    // ============================================================
-    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // END OF NOURELHOUDA'S PART
+   
+    // START OF NOURELHOUDA'S PART
     // Counting & Path: countWordsWithPrefix
-    // ============================================================
-
-    // Count how many words start with a given prefix
-    // Input: prefix
-    // Output: number of words
+   
     // Purpose: Count all complete words that begin with the prefix
     int countWordsWithPrefix(string prefix) {
 
@@ -303,16 +281,8 @@ public:
         // Count all complete words below the prefix node
         return countWordsFromNode(current);
     }
-
-    // ============================================================
-    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
-    // ============================================================
-
-
-    // Get all words stored in the Trie
-    // Input: none
-    // Output: vector containing all words
-    // Purpose: Return every complete word stored in the Trie
+    // END OF NOURELHOUDA'S PART
+    
     vector<string> getAllWords() {
         vector<string> words;
 
@@ -322,22 +292,9 @@ public:
     }
 
 
-    // ============================================================
-    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // START OF NOURELHOUDA'S PART
     // Counting & Path: longestPrefixOf
-    // ============================================================
-
-    // Find the longest prefix of a given word that exists in the Trie
-    // Input: word
-    // Output: longest valid prefix
-    //
-    // Example:
-    // Trie contains:
-    // "apple"
-    // "application"
-    //
-    // Input: "appreciate"
-    // Output: "app"
+ 
     string longestPrefixOf(string word) {
 
         TrieNode* current = root;
@@ -362,15 +319,8 @@ public:
         return longestPrefix;
     }
 
-    // ============================================================
-    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
-    // ============================================================
-
-
-    // Check whether the Trie contains any words
-    // Input: none
-    // Output: true if empty, false otherwise
-    // Purpose: Check if the Trie has no stored words
+    // END OF NOURELHOUDA'S PART
+   
     bool isEmpty() {
         return wordCount == 0;
     }
