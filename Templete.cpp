@@ -118,14 +118,72 @@ private:
     //
     // Purpose:
     // Remove the word while deleting unnecessary nodes
-    bool removeHelper(
-        TrieNode* node,
-        string word,
-        int index
-    ) {
-        // TODO: Implement this function
+
+bool removeHelper(
+    TrieNode* node,
+    string word,
+    int index
+) {
+
+    // Base Case: Reached the end of the word
+    if (index == (int)word.length()) {
+
+        // Word does not exist
+        if (!node->isEndOfWord) {
+            return false;
+        }
+
+        // Unmark the end of the word
+        node->isEndOfWord = false;
+
+        // Check if the node has children
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] != nullptr) {
+                return false;
+            }
+        }
+
+        // No children: node can be deleted
+        return true;
+    }
+
+    // Get the current character index
+    int idx = word[index] - 'a';
+
+    // Check if the path exists
+    if (node->children[idx] == nullptr) {
         return false;
     }
+
+    // Recursive call for the next character
+    bool shouldDeleteChild = removeHelper(
+        node->children[idx],
+        word,
+        index + 1
+    );
+
+    // Delete the child if it is no longer needed
+    if (shouldDeleteChild) {
+        delete node->children[idx];
+        node->children[idx] = nullptr;
+    }
+
+    // Preserve this node if it represents another word
+    if (node->isEndOfWord) {
+        return false;
+    }
+
+    // Check if any children remain
+    for (int i = 0; i < 26; i++) {
+        if (node->children[i] != nullptr) {
+            return false;
+        }
+    }
+
+    // Current node can be safely deleted
+    return true;
+}
+
 
     int charToIndex(char ch) {
         if (isupper(ch)) {
@@ -244,9 +302,19 @@ public:
     // Insert: "apple", "app"
     // Remove: "apple"
     // "app" should still exist
-    void remove(string word) {
-        // TODO: Implement this function
-    }
+	void remove(string word) {
+
+		// Check if the word exists
+		if (!search(word)) {
+			return;
+		}
+
+		// Perform recursive deletion
+		removeHelper(root, word, 0);
+
+		// Update the number of stored words
+		wordCount--;
+	}
 
     // START OF NOURELHOUDA'S PART
     // Counting & Path: countWords
