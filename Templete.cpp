@@ -57,7 +57,19 @@ private:
     // Output: none
     // Purpose: Free all dynamically allocated Trie nodes
     void deleteNodes(TrieNode* node) {
-        // TODO: Implement this function
+    // Base case: if the node doesn't exist, stop
+    if (node == nullptr) {
+        return;
+    }
+    // Visit all 26 children
+    for (int i = 0; i < 26; i++) {
+
+        // If a child exists, delete its subtree first
+        if (node->children[i] != nullptr) {
+            deleteNodes(node->children[i]);
+        }
+    }
+    delete node;
     }
 
     // Helper function to count words from a specific node
@@ -103,13 +115,14 @@ public:
     // Output: none
     // Purpose: Initialize the Trie with a root node
     Trie() {
-        // TODO: Implement this function
+    root = new TrieNode();
+    wordCount = 0;
     }
 
     // Destructor
     // Purpose: Free all dynamically allocated memory
     ~Trie() {
-        // TODO: Implement this function
+        deleteNodes(root);
     }
 
     void insert(string word) {
@@ -250,8 +263,7 @@ public:
     // Output: true if empty, false otherwise
     // Purpose: Check if the Trie has no stored words
     bool isEmpty() {
-        // TODO: Implement this function
-        return true; // placeholder
+        return wordCount == 0;
     }
 
     // Remove all words from the Trie
@@ -259,7 +271,9 @@ public:
     // Output: none
     // Purpose: Completely clear the Trie
     void clear() {
-        // TODO: Implement this function
+    deleteNodes(root);
+    root = new TrieNode();
+    wordCount = 0;
     }
 
     // Get autocomplete suggestions with a maximum limit
