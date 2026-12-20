@@ -39,7 +39,17 @@ private:
         string currentWord,
         vector<string>& results
     ) {
-        // TODO: Implement this function
+        if (node == nullptr) return;
+
+        if (node->isEndOfWord) {
+            results.push_back(currentWord);
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] != nullptr) {
+                findAllWords(node->children[i], currentWord + char('a' + i), results);
+            }
+        }
     }
 
     // Helper function to delete all nodes recursively
@@ -160,8 +170,18 @@ public:
     // Purpose: Find all complete words that begin with the given prefix
     vector<string> autocomplete(string prefix) {
         vector<string> suggestions;
+        TrieNode* current = root;
 
-        // TODO: Implement this function
+        // Walk to the node at the end of the prefix
+        for (char ch : prefix) {
+            int index = charToIndex(ch);
+            if (current->children[index] == nullptr) {
+                return suggestions;
+            }
+            current = current->children[index];
+        }
+
+        findAllWords(current, prefix, suggestions);
 
         return suggestions;
     }
@@ -204,7 +224,7 @@ public:
     vector<string> getAllWords() {
         vector<string> words;
 
-        // TODO: Implement this function
+        findAllWords(root, "", words);
 
         return words;
     }
@@ -256,9 +276,13 @@ public:
     // apple
     // application
     vector<string> autocomplete(string prefix, int limit) {
-        vector<string> suggestions;
+        if (limit <= 0) return {};
 
-        // TODO: Implement this function
+        // Reuse the normal autocomplete, then cut the extra results
+        vector<string> suggestions = autocomplete(prefix);
+        if (suggestions.size() > static_cast<size_t>(limit)) {
+            suggestions.resize(limit);
+        }
 
         return suggestions;
     }
