@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <cctype>
 using namespace std;
 
 // Each node in the Trie
@@ -47,7 +48,11 @@ private:
 
         for (int i = 0; i < 26; i++) {
             if (node->children[i] != nullptr) {
-                findAllWords(node->children[i], currentWord + char('a' + i), results);
+                findAllWords(
+                    node->children[i],
+                    currentWord + char('a' + i),
+                    results
+                );
             }
         }
     }
@@ -57,35 +62,63 @@ private:
     // Output: none
     // Purpose: Free all dynamically allocated Trie nodes
     void deleteNodes(TrieNode* node) {
-    // Base case: if the node doesn't exist, stop
-    if (node == nullptr) {
-        return;
-    }
-    // Visit all 26 children
-    for (int i = 0; i < 26; i++) {
-
-        // If a child exists, delete its subtree first
-        if (node->children[i] != nullptr) {
-            deleteNodes(node->children[i]);
+        // Base case: if the node doesn't exist, stop
+        if (node == nullptr) {
+            return;
         }
+
+        // Visit all 26 children
+        for (int i = 0; i < 26; i++) {
+
+            // If a child exists, delete its subtree first
+            if (node->children[i] != nullptr) {
+                deleteNodes(node->children[i]);
+            }
+        }
+
+        delete node;
     }
-    delete node;
-    }
+
+    // ============================================================
+    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // Counting & Path: countWordsFromNode
+    // ============================================================
 
     // Helper function to count words from a specific node
     // Input: current node
     // Output: number of complete words below this node
     // Purpose: Count all words starting from this node
     int countWordsFromNode(TrieNode* node) {
-        // TODO: Implement this function
-        return 0;
+
+        // If the node does not exist, there are no words
+        if (node == nullptr) {
+            return 0;
+        }
+
+        int count = 0;
+
+        // Count the current node if it completes a word
+        if (node->isEndOfWord) {
+            count++;
+        }
+
+        // Recursively count words in all 26 children
+        for (int i = 0; i < 26; i++) {
+            count += countWordsFromNode(node->children[i]);
+        }
+
+        return count;
     }
+
+    // ============================================================
+    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // ============================================================
 
     // Helper function to remove a word recursively
     // Input:
-    // node       -> current node
-    // word       -> word to remove
-    // index      -> current character index
+    // node -> current node
+    // word -> word to remove
+    // index -> current character index
     //
     // Output:
     // true if the current node can be deleted
@@ -101,12 +134,12 @@ private:
         return false;
     }
 
-
     int charToIndex(char ch) {
         if (isupper(ch)) {
-            ch += 32 ;
+            ch += 32;
         }
-        return ch - 'a' ;
+
+        return ch - 'a';
     }
 
 public:
@@ -115,8 +148,8 @@ public:
     // Output: none
     // Purpose: Initialize the Trie with a root node
     Trie() {
-    root = new TrieNode();
-    wordCount = 0;
+        root = new TrieNode();
+        wordCount = 0;
     }
 
     // Destructor
@@ -126,18 +159,21 @@ public:
     }
 
     void insert(string word) {
-        // TODO: Implement this function
-        if (word.empty()) return ;
-        TrieNode* current = root;
-        int index = 0 ;
+        if (word.empty()) return;
 
-        for (char ch : word ) {
-            index= charToIndex(ch);
+        TrieNode* current = root;
+        int index = 0;
+
+        for (char ch : word) {
+            index = charToIndex(ch);
+
             if (current->children[index] == nullptr) {
                 current->children[index] = new TrieNode();
             }
+
             current = current->children[index];
         }
+
         if (!current->isEndOfWord) {
             current->isEndOfWord = true;
             wordCount++;
@@ -145,36 +181,41 @@ public:
     }
 
     bool search(string word) {
-        // TODO: Implement this function
-        if (word.empty()) return false ;
-        TrieNode* current = root ;
+        if (word.empty()) return false;
+
+        TrieNode* current = root;
         int index = 0;
-        for ( char ch : word ) {
-            index= charToIndex(ch);
+
+        for (char ch : word) {
+            index = charToIndex(ch);
+
             if (current->children[index] == nullptr) {
-                return false ;
+                return false;
             }
+
             current = current->children[index];
         }
-        return current->isEndOfWord ;
+
+        return current->isEndOfWord;
     }
 
-
-
-
     bool startsWith(string prefix) {
-        // TODO: Implement this function
-        if (prefix.empty()) return true ;
-        TrieNode* current = root ;
+        if (prefix.empty()) return true;
+
+        TrieNode* current = root;
         int index = 0;
-        for ( char ch : prefix ) {
-            index= charToIndex(ch);
+
+        for (char ch : prefix) {
+            index = charToIndex(ch);
+
             if (current->children[index] == nullptr) {
-                return false ;
+                return false;
             }
+
             current = current->children[index];
         }
-        return true ;
+
+        return true;
     }
 
     // Get all words that start with the given prefix
@@ -188,9 +229,11 @@ public:
         // Walk to the node at the end of the prefix
         for (char ch : prefix) {
             int index = charToIndex(ch);
+
             if (current->children[index] == nullptr) {
                 return suggestions;
             }
+
             current = current->children[index];
         }
 
@@ -212,23 +255,59 @@ public:
         // TODO: Implement this function
     }
 
+    // ============================================================
+    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // Counting & Path: countWords
+    // ============================================================
+
     // Count the total number of words in the Trie
     // Input: none
     // Output: number of words
     // Purpose: Return how many unique complete words exist in the Trie
     int countWords() {
-        // TODO: Implement this function
-        return 0;
+
+        // wordCount is updated whenever a new word is inserted
+        return wordCount;
     }
+
+    // ============================================================
+    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // ============================================================
+
+
+    // ============================================================
+    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // Counting & Path: countWordsWithPrefix
+    // ============================================================
 
     // Count how many words start with a given prefix
     // Input: prefix
     // Output: number of words
     // Purpose: Count all complete words that begin with the prefix
     int countWordsWithPrefix(string prefix) {
-        // TODO: Implement this function
-        return 0;
+
+        TrieNode* current = root;
+
+        // Follow the path of the given prefix
+        for (char ch : prefix) {
+            int index = charToIndex(ch);
+
+            // If the path does not exist, no words have this prefix
+            if (current->children[index] == nullptr) {
+                return 0;
+            }
+
+            current = current->children[index];
+        }
+
+        // Count all complete words below the prefix node
+        return countWordsFromNode(current);
     }
+
+    // ============================================================
+    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // ============================================================
+
 
     // Get all words stored in the Trie
     // Input: none
@@ -242,6 +321,12 @@ public:
         return words;
     }
 
+
+    // ============================================================
+    // START OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // Counting & Path: longestPrefixOf
+    // ============================================================
+
     // Find the longest prefix of a given word that exists in the Trie
     // Input: word
     // Output: longest valid prefix
@@ -254,9 +339,33 @@ public:
     // Input: "appreciate"
     // Output: "app"
     string longestPrefixOf(string word) {
-        // TODO: Implement this function
-        return "";
+
+        TrieNode* current = root;
+        string longestPrefix = "";
+
+        // Follow the characters of the input word
+        for (char ch : word) {
+            int index = charToIndex(ch);
+
+            // Stop when the next character does not exist
+            if (current->children[index] == nullptr) {
+                break;
+            }
+
+            // Move to the next node
+            current = current->children[index];
+
+            // Add the matched character to the prefix
+            longestPrefix += char('a' + index);
+        }
+
+        return longestPrefix;
     }
+
+    // ============================================================
+    // END OF NOURELHOUDA ESSAM MOHAMED ABDELMONEM'S PART
+    // ============================================================
+
 
     // Check whether the Trie contains any words
     // Input: none
@@ -271,15 +380,15 @@ public:
     // Output: none
     // Purpose: Completely clear the Trie
     void clear() {
-    deleteNodes(root);
-    root = new TrieNode();
-    wordCount = 0;
+        deleteNodes(root);
+        root = new TrieNode();
+        wordCount = 0;
     }
 
     // Get autocomplete suggestions with a maximum limit
     // Input:
     // prefix -> prefix to search for
-    // limit  -> maximum number of suggestions
+    // limit -> maximum number of suggestions
     //
     // Output:
     // vector containing at most 'limit' suggestions
@@ -294,6 +403,7 @@ public:
 
         // Reuse the normal autocomplete, then cut the extra results
         vector<string> suggestions = autocomplete(prefix);
+
         if (suggestions.size() > static_cast<size_t>(limit)) {
             suggestions.resize(limit);
         }
@@ -302,11 +412,13 @@ public:
     }
 };
 
+
 // Main function
 // Input: none
 // Output: integer return code
 // Purpose: Program entry point, run tests and interactive demo
 int main() {
+
     cout << "=== TRIE DATA STRUCTURE IMPLEMENTATION ===" << endl;
     cout << "Testing all Trie functionalities..." << endl;
 
